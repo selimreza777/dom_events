@@ -18,15 +18,30 @@
   <!-- option 2 for event handeler click -->
   <button onclick="makeYellow()">make yellow</button>
   <button onclick="makeRed()">make red</button>
-  
+
   <!-- opton 3 get element by id and set onclick to a  function  -->
   <button id="btn">make blue</button>
   <button id="btn-purple">make purple</button>
+  <br>
+  <!-- option 4 : addEventListener  (Most_common -> use)-->
 
-  <!-- option 4 : addEventListener  -->
+  <button id="btn-green">press-green-button</button>
+  <!-- button#btn-gold{press gold button} -->
+  <button id="btn-gold">press gold button</button>
 
   <script>
-   
+    //document.getElementById().addEventListener('event', handeler)
+    // const btnGhor = document.getElementById('btn-green');
+    document.getElementById('btn-green').addEventListener('click', function makeGreen() {
+      document.body.style.backgroundColor = 'green';
+    })
+    //event handler যেটা button click করলে body এর background color gold করে
+    document.getElementById('btn-gold')
+      .addEventListener('click', function () {
+        document.body.style.backgroundColor = 'gold';
+      })
+
+
   </script>
   <script src="./js/events.js"></script>
 </body>

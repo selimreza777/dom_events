@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event handeler </title>
+</head>
+
+<body>
+  <h1 id="page-title">Event Handler</h1>
+  <button id="button-update-title">Update title</button>
+  <p id="user-info">No User</p>
+  <button id="btn-login">Login</button>
+  <br>
+  <br>
+  <br>
+  <br>
+  <!-- handle input text  -->
+  <p>No Name</p>
+  <input id="input-name" type="text" placeholder="Your Name Type">
+  <button id="btn-update">Update</button>
+  <script>
+    // set event listener 
+    document.getElementById('btn-update')
+      .addEventListener('click', function () {
+        console.log('update button ready')
+        //2. get the text form the input field
+        const nameUpdate = document.getElementById('input-name');
+        console.log(nameUpdate)
+        const name = nameUpdate.value;
+        console.log('name:', name);
+        nameUpdate.value = '';
+
+
+
+      })
+
+
+
+  </script>
+  <script src="./js/handler.js"></script>
+</body>
+
+</html>
