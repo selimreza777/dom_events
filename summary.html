@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dom Event Summar</title>
+</head>
+
+<body>
+  <h1>Dom Event Summary</h1>
+  <input id="user-name-input" type="text" placeholder="Add Your Name">
+  <button onclick="addName()">Add Name</button>
+  <button id="btn-add-name">Add Event 2</button>
+
+  <div id="name-container">
+
+  </div>
+
+  <script>
+    function addName() {
+      // console.log('btn clicked')
+      const userNameInput = document.getElementById('user-name-input');
+      // console.log(userNameInput)
+      // userNameInput.
+      const newName = userNameInput.value;
+      // console.log(newName);
+
+      // parrent ta k niye asi 
+      const nameContaier = document.getElementById('name-container');
+
+      // create p 
+      const p = document.createElement('p');
+      p.innerText = newName;
+
+      // append (add kore debo)
+      nameContaier.appendChild(p);
+
+      //input field clean
+      userNameInput.value = '';
+    }
+    //add event listener 2 call
+    //add event listener er system
+    document.getElementById('btn-add-name')
+      .addEventListener('click', function () {
+
+      })
+  </script>
+</body>
+
+</html>

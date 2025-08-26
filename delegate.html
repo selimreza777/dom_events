@@ -1,11 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Delegate</title>
-</head>
-<body>
-  
-</body>
-</html>
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Delegate</title>
+  </head>
+
+  <body>
+    <h1>Explore the concept of event Delegate</h1>
+    <!-- ol#item-list>li.item*6{my Awesome item - $} -->
+    <ol id="item-list">
+      <li class="item">my Awesome item - 1</li>
+      <li class="item">my Awesome item - 2</li>
+      <li class="item">my Awesome item - 3</li>
+      <li class="item">my Awesome item - 4</li>
+      <li class="item">my Awesome item - 5</li>
+      <li class="item">my Awesome item - 6</li>
+    </ol>
+    <button id="btn-add-item">add new item</button>
+
+    <!-- event.target → যেই element-এ আসলেই click হয়েছে (যেমন কোনো <li>).
+
+  event.target.parentNode → ওই element-এর parent node (যেমন <ol> বা <ul>).
+
+  removeChild(event.target) → ওই parent থেকে clicked child element-টা remove করে দেয়। -->
+    <script>
+      // const items = document.getElementsByClassName('item');
+      // for (const item of items) {
+      //   item.addEventListener('click', function (event) {
+
+      //     // console.log(event.target) // li item ekta kore dicce jake click korchi
+      //     // console.log(event.target.parentNode) //full parent k decce
+
+      //     event.target.parentNode.removeChild(event.target); //list theke li k ekta kore kore remove kore decce
+
+
+
+      //   })
+      // }
+      // even handler add korbo notunkore 
+      document.getElementById('item-list')
+      .addEventListener('click', function (event) {
+        // console.log(even.target);
+        event.target.parentNode.removeChild(event.target);
+
+      })
+
+      // add new item
+      document.getElementById('btn-add-item').addEventListener('click', function () {
+        // console.log('clicked button')
+        // parent to be added to 
+        const ol = document.getElementById('item-list');
+        // new item
+        const li = document.createElement('li');
+        li.classList.add('item');
+        li.innerText = 'Brand new item added';
+        //add the item
+        ol.appendChild(li);
+      })
+    </script>
+  </body>
+
+  </html>
