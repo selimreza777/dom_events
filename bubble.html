@@ -16,7 +16,7 @@
       margin: 2px;
     }
 
-    ul {
+    ol {
       border: 2px solid purple;
       margin: 2px;
     }
@@ -28,21 +28,64 @@
   </style>
 </head>
 
-<body>
+<body id="body">
   <h1>Explore event bubble</h1>
-  <section>
+  <section id="list-container">
     <h3>List of things</h3>
     <!-- ul>li#item-$*6>lorem2 -->
-    <ul>
+    <ol id="item-list">
       <li id="item-1">Lorem, ipsum.</li>
       <li id="item-2">Dolores, temporibus.</li>
       <li id="item-3">Necessitatibus, debitis.</li>
       <li id="item-4">Nisi, neque.</li>
       <li id="item-5">Labore, sunt.</li>
       <li id="item-6">Nisi, omnis?</li>
-    </ul>
+      </ul>
   </section>
+  <script>
+    //ol click handler
 
+    document.getElementById('item-2')
+      .addEventListener('click', function (event) {
+        console.log('item 2 click');
+        // event.stopPropagation();
+        event.stopImmediatePropagation(); // bubble থামাবে + পরের listener চলতে দেবে না
+
+      })
+    document.getElementById('item-2')
+      .addEventListener('click', function (event) {
+        console.log('item second click');
+        
+
+      })
+    document.getElementById('item-2')
+      .addEventListener('click', function (event) {
+        console.log('item third click');
+       
+
+      })
+    //list item 2 click handler
+
+    document.getElementById('item-list')
+      .addEventListener('click', function () {
+        console.log('ol  clicked')
+
+      })
+
+    //section click handler
+    document.getElementById('list-container')
+      .addEventListener('click', function () {
+        console.log('section  clicked');
+        // event.stopPropagation(); //এখানে bubble থেমে যাবে
+
+      })
+    // body click handler
+    document.getElementById('body')
+      .addEventListener('click', function () {
+        console.log('body  clicked')
+
+      })
+  </script>
 </body>
 
 </html>
